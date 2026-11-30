@@ -1,0 +1,137 @@
+{
+  "product": "sales-machine-scaffold",
+  "timezone": "America/Sao_Paulo",
+  "brief": "narrative/owner-brief.md",
+  "chapters": [
+    { "id": "01", "slug": "a-sales-machine-for-any-product", "title": "A skill that builds a sales machine for any product",
+      "from": "2026-11-22T18:48:00-03:00", "to": "2026-11-22T19:47:00-03:00", "status": "closed" },
+    { "id": "02", "slug": "a-system-an-agent-runs", "title": "The scaffold builds a system that an agent runs",
+      "from": "2026-11-22T19:47:00-03:00", "to": "2026-11-30T04:24:00-03:00", "status": "closed" },
+    { "id": "03", "slug": "built-the-way-it-is-told", "title": "The product is built the way it is told",
+      "from": "2026-11-30T04:24:00-03:00", "to": null, "status": "open" }
+  ],
+  "beats": [
+    {
+      "id": "N-001", "at": "2026-11-22T18:48:00-03:00", "points": ["B1", "B2", "B4", "B5"], "kind": "thesis",
+      "summary": "A generic skill, in the workflow-blueprint format, that builds a sales machine for any product from what a real one taught, split into one workflow per step.",
+      "chapter": "01", "versions": [], "built": [], "status": "applied", "source": "backfill"
+    },
+    {
+      "id": "N-002", "at": "2026-11-22T18:48:00-03:00", "points": ["B3"], "kind": "decision",
+      "summary": "Exploring the product is a step of its own (`explore`), the one every other step reads from.",
+      "chapter": "01", "versions": [], "built": [], "status": "applied", "source": "backfill"
+    },
+    {
+      "id": "N-003", "at": "2026-11-22T18:48:00-03:00", "points": ["B6"], "kind": "rule",
+      "summary": "No name, URL or id of the project it came from; everything product-specific lives in config.json.",
+      "chapter": "01", "versions": [], "built": [], "status": "applied", "source": "backfill"
+    },
+    {
+      "id": "N-004", "at": "2026-11-22T19:42:00-03:00", "points": ["B7"], "kind": "decision",
+      "summary": "The run closes on one self-contained HTML audit report; the `publish` step is replaced by `report`.",
+      "chapter": "01", "versions": [], "built": [], "status": "applied", "source": "backfill"
+    },
+    {
+      "id": "N-005", "at": "2026-11-22T19:42:00-03:00", "points": ["B8"], "kind": "rule",
+      "summary": "Zero dependencies: it reads only local files and writes only the sales-machine/ folder; no forum, canvas, pull request, document or scheduler.",
+      "chapter": "01", "versions": [], "built": [], "status": "applied", "source": "backfill"
+    },
+    {
+      "id": "N-006", "at": "2026-11-22T19:47:00-03:00", "points": ["B10"], "kind": "thesis",
+      "summary": "What the scaffold builds is an intelligent system that an agent operates, not a set of documents.",
+      "chapter": "02", "versions": [], "built": [], "status": "applied", "source": "backfill"
+    },
+    {
+      "id": "N-007", "at": "2026-11-22T19:47:00-03:00", "points": ["B9"], "kind": "correction",
+      "summary": "The HCL describes the finished, running machine (agents, routines, workflows, gates, stages, loops), not its construction; new step `system-spec`.",
+      "chapter": "02", "versions": [], "built": [], "status": "applied", "source": "backfill"
+    },
+    {
+      "id": "N-008", "at": "2026-11-22T20:32:00-03:00", "points": ["B11"], "kind": "decision",
+      "summary": "The skill is published as this repository.",
+      "chapter": "02", "versions": [],
+      "built": [ { "kind": "pr", "ref": "e9864a1", "title": "Add sales-machine-scaffold skill", "at": "2026-11-22T20:33:18-03:00" } ],
+      "status": "applied", "source": "backfill"
+    },
+    {
+      "id": "N-009", "at": "2026-11-22T20:35:00-03:00", "points": ["B12"], "kind": "decision",
+      "summary": "The first branch becomes `main`.",
+      "chapter": "02", "versions": [], "built": [], "status": "applied", "source": "backfill"
+    },
+    {
+      "id": "N-010", "at": "2026-11-22T20:45:00-03:00", "points": ["B13"], "kind": "correction",
+      "summary": "Every SKILL.md gets valid YAML frontmatter (name and description).",
+      "chapter": "02", "versions": [],
+      "built": [ { "kind": "pr", "ref": "9f8e6b3", "title": "Fix skill frontmatter and document the HCL system spec", "at": "2026-11-22T20:46:46-03:00" } ],
+      "status": "applied", "source": "backfill"
+    },
+    {
+      "id": "N-011", "at": "2026-11-22T20:45:00-03:00", "points": ["B14"], "kind": "form",
+      "summary": "The README explains the HCL system spec: what it describes, why it is not infrastructure, its blocks and how it is checked.",
+      "chapter": "02", "versions": [],
+      "built": [ { "kind": "pr", "ref": "9f8e6b3", "title": "Fix skill frontmatter and document the HCL system spec", "at": "2026-11-22T20:46:46-03:00" } ],
+      "status": "applied", "source": "backfill"
+    },
+    {
+      "id": "N-012", "at": "2026-11-22T20:48:00-03:00", "points": ["B15"], "kind": "form",
+      "summary": "The README explains setup, the files each command writes, and the frameworks behind the rules.",
+      "chapter": "02", "versions": [],
+      "built": [ { "kind": "pr", "ref": "0f919ae", "title": "Explain setup, command outputs and frameworks in the README", "at": "2026-11-22T20:49:24-03:00" } ],
+      "status": "applied", "source": "backfill"
+    },
+    {
+      "id": "N-013", "at": "2026-11-22T20:57:00-03:00", "points": ["B16"], "kind": "form",
+      "summary": "A drawing of the machine opens the README (first as light and dark SVGs).",
+      "chapter": "02", "versions": [],
+      "built": [ { "kind": "pr", "ref": "0a75a55", "title": "Add the sales machine diagram to the top of the README", "at": "2026-11-22T20:57:57-03:00" } ],
+      "status": "turned", "turnedBy": "N-014", "source": "backfill"
+    },
+    {
+      "id": "N-014", "at": "2026-11-22T20:58:00-03:00", "points": ["B17"], "kind": "correction",
+      "summary": "The drawing becomes a PNG illustration in the style of an earlier one; turns the SVG drawing of N-013.",
+      "chapter": "02", "versions": [],
+      "built": [ { "kind": "pr", "ref": "a593791", "title": "Replace the README diagram with a PNG illustration", "at": "2026-11-22T20:59:44-03:00" } ],
+      "status": "applied", "source": "backfill"
+    },
+    {
+      "id": "N-015", "at": "2026-11-22T22:25:20-03:00", "points": ["B18"], "kind": "decision",
+      "summary": "A full run on a real open source product goes in examples/, with the files it read and every file it wrote.",
+      "chapter": "02", "versions": [],
+      "built": [ { "kind": "pr", "ref": "devton/sales-machine-scaffold#1", "title": "Add examples/ with a full run on workflow-blueprint.com", "at": "2026-11-22T22:25:20-03:00" } ],
+      "status": "applied", "source": "backfill", "quote": "[to confirm]"
+    },
+    {
+      "id": "N-016", "at": "2026-11-23T03:05:17-03:00", "points": ["B19"], "kind": "correction",
+      "summary": "The example applies its owner's answer (MIT, no paid offer) and keeps the previous versions in its history/ folder.",
+      "chapter": "02", "versions": [],
+      "built": [ { "kind": "pr", "ref": "devton/sales-machine-scaffold#2", "title": "Apply the owner's answer to the workflow-blueprint example: MIT, no paid offer", "at": "2026-11-23T03:05:17-03:00" } ],
+      "status": "applied", "source": "backfill", "quote": "[to confirm]"
+    },
+    {
+      "id": "N-017", "at": "2026-11-23T14:34:44-03:00", "points": ["B20"], "kind": "rule",
+      "summary": "The README is written for non-technical readers; the technical content moves to docs/.",
+      "chapter": "02", "versions": [],
+      "built": [ { "kind": "pr", "ref": "devton/sales-machine-scaffold#3", "title": "Rewrite the README for non-technical readers, move technical content to docs/", "at": "2026-11-23T14:34:44-03:00" } ],
+      "status": "applied", "source": "backfill", "quote": "[to confirm]"
+    },
+    {
+      "id": "N-018", "at": "2026-11-30T04:24:00-03:00", "points": ["B21", "B22"], "kind": "thesis",
+      "summary": "Narrative as product: every owner message that changes the product is kept word for word, versioned and told as a story; new workflow `narrative`.",
+      "chapter": "03", "versions": [],
+      "built": [ { "kind": "pr", "ref": "devton/sales-machine-scaffold#5", "title": "Add the narrative workflow (narrative as product)", "at": "2026-11-30T04:30:15-03:00" } ],
+      "status": "applied", "source": "backfill"
+    },
+    {
+      "id": "N-019", "at": "2026-11-30T04:54:00-03:00", "points": ["B23"], "kind": "decision",
+      "summary": "The repository tells its own story with the narrative workflow (this narrative/ folder).",
+      "chapter": "03", "versions": [],
+      "built": [ { "kind": "pr", "ref": "devton/sales-machine-scaffold#6", "title": "Tell the scaffold's own story with the narrative workflow", "at": "2026-11-30T05:00:00-03:00" } ],
+      "status": "open", "source": "backfill"
+    }
+  ],
+  "gaps": [
+    { "what": "The messages behind N-015, N-016 and N-017 (pull requests #1, #2, #3) are not in the brief.", "fix": "Paste them into owner-brief.md under the 2026-11-23 addendum and drop the [to confirm] quotes." },
+    { "what": "Chapter 02 rests on an earlier conversation about HCL as a pure spec language that is not in the brief; N-007 corrects it.", "fix": "Capture that conversation if it was written down." },
+    { "what": "The repository's files carry no version headers, so beats have no versions[]; the commits and pull requests in built[] are the versions.", "fix": "None needed for the repository itself; workspaces made by the skill use history/ copies and version headers." }
+  ]
+}
