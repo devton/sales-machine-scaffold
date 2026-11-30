@@ -31,7 +31,8 @@ description: "build the product as a narrative: every loose owner message become
   - **Turns stay in the story.** A beat the owner later reverses keeps its record with status
     `turned` and `turnedBy`; the file it changed keeps its old version in `history/`.
   - **One change, one version.** A file changed by a beat is copied to `history/` first and its
-    header names the new version, the date, the beat and the previous file.
+    header names the new version, the date, the beat and the previous file. `history/` stays local:
+    it is never committed, zipped or shared.
   - **Built is not live.** A beat can be built (merged, deployed) while the content still says
     nothing about it: rollout honesty (global rule 3) decides what customers read, not the beat.
   - **Later and internal stay out.** Beats of kind `later` or `internal` never feed customer

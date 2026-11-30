@@ -88,7 +88,8 @@ Everything lands in a `sales-machine/` folder in your project. The main files:
 
 1. **Open the report first** and read it top to bottom. It is written for people, not agents.
 2. **Answer the open questions** at the end of the report (everything marked `[to confirm]`),
-   then re-run the steps it names. The old versions are kept in `history/`.
+   then re-run the steps it names. The old versions are kept in `history/` on your machine only; that folder is
+   build material and is never committed or shared.
 3. **Fix your current pages** using the copy check: each finding quotes the problem and gives
    the replacement text.
 4. **Publish.** Review the articles and page specs, adjust the tone, and publish them on your
