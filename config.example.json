@@ -93,5 +93,13 @@
   "batch": {
     "articlesPerRun": 3,
     "minSalesLane": 2
+  },
+  "narrative": {
+    "owner": "<owner name>",
+    "timezone": "<IANA zone>",
+    "brief": "sources/owner-brief.md",
+    "where": [
+      "<where owner messages arrive>"
+    ]
   }
 }

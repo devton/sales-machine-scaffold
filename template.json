@@ -59,6 +59,11 @@
       "name": "report",
       "description": "build the final self-contained HTML audit report",
       "skill": "workflows/report/SKILL.md"
+    },
+    {
+      "name": "narrative",
+      "description": "turn an owner message into a verbatim, versioned entry; tell the product's story; backfill an existing workspace",
+      "skill": "workflows/narrative/SKILL.md"
     }
   ]
 }

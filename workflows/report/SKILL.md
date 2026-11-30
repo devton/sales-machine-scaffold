@@ -37,9 +37,12 @@ description: "one self-contained HTML file that shows the whole sales machine an
      roles, a routine calendar (what runs when, which workflow, who receives it), workflow steps with
      their gates, and the HCL itself in an escaped `<pre>` block.
   10. **Audit:** every finding (file, rule, quote, fix), FAILs first, including the spec self-check.
-  11. **Hand-off:** what each role takes (publish article X, build page Y, add instrumentation Z),
+  11. **Narrative** (when `narrative/` exists): the chapters as a timeline (inline SVG or an
+      ordered list), each with its opening quote, before -> after, what was built and its turns;
+      then open `later` beats and the gaps from `narrative/beats.json`. Otherwise "not run yet".
+  12. **Hand-off:** what each role takes (publish article X, build page Y, add instrumentation Z),
       and every `[to confirm]` left in the workspace.
-  12. **Self-check** after writing: search the file for `<link`, `src="http`, `src="//`, `@import`,
+  13. **Self-check** after writing: search the file for `<link`, `src="http`, `src="//`, `@import`,
       `url(`; any hit is a FAIL to fix before delivery.
 - **Outputs:** `report/sales-machine-report.html`.
 - **Review gate:** self-check clean; opens offline; every section present (or marked "not run yet");

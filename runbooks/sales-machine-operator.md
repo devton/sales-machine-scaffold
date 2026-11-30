@@ -9,6 +9,8 @@
 - **Periodically:** another `article-ideas` batch picked from the coverage gaps in the last report.
 - **When a rule changes:** update `config.json` first, run `value-audit` on every existing file,
   fix with history kept, then `report`.
+- **Every owner message that changes the product:** `narrative` first (capture, beat, route), then
+  the owning workflow, then `report`. A product built before this workflow: `narrative backfill` once.
 
 ## Global review gate
 
@@ -18,6 +20,7 @@
 - [ ] Rolling-out features marked or omitted.
 - [ ] Value elements named and shown (2-4, >= 1 from level 3/4).
 - [ ] System spec in HCL is current, spec-only (no providers/resources/modules, no `${}`), references resolve.
+- [ ] Every owner message behind this run is in the brief verbatim; every changed file names its beat.
 - [ ] Report regenerated, self-contained, self-check clean.
 
 Parent: [sales-machine-scaffold](../SKILL.md)

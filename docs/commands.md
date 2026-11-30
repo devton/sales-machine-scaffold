@@ -31,6 +31,7 @@ Invoke as `/sales-machine-scaffold <cmd>`. The default order is the order of thi
 | `manual` | writes the brand + sales manual and the training ebook, with no technical detail | `manual/manual.md`, `manual/ebook.md` |
 | `value-audit` | checks any text against the rules and the value elements, quoting each problem and giving the fix | `audit/findings.json` |
 | `system-spec` | describes the finished machine as an agent-operated system | `system/sales-machine.hcl`, `system/README.md`, `system/operator.md` |
+| `narrative` | runs first on any owner message that changes the product: keeps it word for word in the brief, cuts it into points and beats that version the files they change, groups turns in chapters and tells the story; `narrative backfill` once for an existing workspace | `sources/owner-brief.md`, `narrative/beats.json`, `narrative/chapters/*.md`, `narrative/narrative.md` |
 | `report` | puts everything together for review, with diagrams, coverage and the audit | `report/sales-machine-report.html` |
 
 ## Repository layout
