@@ -45,3 +45,6 @@ sales-machine/
   articles/        landing/         manual/      audit/
   system/          report/          history/      narrative/
 ```
+
+`history/` holds the previous version of every overwritten file. It is build material: it stays on
+the machine that runs the skill, is git-ignored, and is never zipped or shared.

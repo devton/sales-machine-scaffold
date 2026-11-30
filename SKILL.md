@@ -124,7 +124,8 @@ never hardcode these values. Schema (all strings are examples of shape, not defa
     from its code or docs; never invented UI.
 11. **Review before change.** Nothing is published or applied by this skill. The owner reviews the
     report and decides; existing files are never overwritten without keeping the previous version
-    in `sales-machine/history/<file>-<date>`.
+    in `sales-machine/history/<file>-<date>`. `history/` is build material: it stays local, is never
+    committed, zipped or shared, and is not read by `value-audit` or `report`.
 
 ## Workspace produced
 
@@ -144,7 +145,7 @@ sales-machine/
   system/sales-machine.hcl  system-spec: the finished machine as an agent-operated system
   system/README.md          system-spec: "this is a spec, not infrastructure", block guide
   system/operator.md        system-spec: standing instructions for the agent that runs it
-  history/                  previous versions of overwritten files
+  history/                  previous versions of overwritten files (local only, never committed or delivered)
   narrative/beats.json      narrative: every owner beat, its points, versions and what was built
   narrative/chapters/*.md   narrative: one file per turn of the story
   narrative/narrative.md    narrative: the story told in order (the case)
@@ -588,10 +589,10 @@ handoff "articles" {
 `id: sales-machine-scaffold.workflow.report`
 
 - **Goal:** one self-contained HTML file that shows the whole sales machine and its audit, readable offline by anyone.
-- **Scope:** reads every file under `sales-machine/` and writes `report/sales-machine-report.html`.
+- **Scope:** reads every file under `sales-machine/` except `history/` and writes `report/sales-machine-report.html`.
   The report is the only deliverable the owner needs to open.
 - **Triggers:** "final report", "audit report", end of every workflow run.
-- **Inputs:** all workspace files, `audit/findings.json`.
+- **Inputs:** all workspace files except `history/`, `audit/findings.json`.
 - **Invariants (zero dependencies):**
   - One `.html` file. All CSS in one `<style>`; any script inline and optional (the page works with
     scripts off). No `<link>`, no `<script src>`, no `@import`, no `url(` to a file or host, no web

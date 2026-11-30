@@ -57,5 +57,5 @@ It stretches the template in ways a typical B2B product does not:
 - `setup` normally asks the owner one question round. This run was made without it: every
   answer it would have asked for is written `[to confirm]` and listed at the end of the report.
   The owner's later answers are in `sources/owner-answers.md`; files changed by an answer keep
-  their previous version in `sales-machine/history/`.
+  their previous version in `sales-machine/history/` locally; that folder is not committed.
 - The HCL spec passed the skill's self-check and was also parsed with `python-hcl2`.
