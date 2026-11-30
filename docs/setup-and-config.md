@@ -34,6 +34,7 @@ See [`config.example.json`](../config.example.json) for the full shape.
 | `internalOnly` | things that never appear in public material (revenue levers, internal numbers) |
 | `regulatedTopics` | sensitive topics and the only true statement allowed about each |
 | `batch` | how many articles per run, and how many from the sales lane |
+| `narrative` | the owner's name and time zone, the brief file, and where owner messages arrive (used by `narrative`) |
 
 ## Workspace it creates
 
@@ -42,5 +43,5 @@ sales-machine/
   config.json
   product-map.md   positioning.md   machine.md   loops.md
   articles/        landing/         manual/      audit/
-  system/          report/          history/
+  system/          report/          history/      narrative/
 ```

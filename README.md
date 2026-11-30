@@ -62,6 +62,12 @@ explore → position → machine → loops → article-ideas → landing → man
 Each step is `/sales-machine-scaffold <step>`. You can re-run any step later, for example after
 a release or when you answer a `[to confirm]` item.
 
+**3. Keep the story.** Whenever you send a message that changes the product (a new idea, a
+decision, a correction, a "not now"), the agent runs `narrative` first: your words are kept
+exactly as you wrote them, each change is linked to the files it touched, and the turns are
+grouped in chapters. Later you can ask "tell the story" and get the product told as a case.
+If the product existed before, run `/sales-machine-scaffold narrative backfill` once.
+
 ## What you get
 
 Everything lands in a `sales-machine/` folder in your project. The main files:
@@ -75,6 +81,7 @@ Everything lands in a `sales-machine/` folder in your project. The main files:
 | **Page specs** (`landing/`) | What your home page, persona pages and integration pages should say, line by line. |
 | **Team manual** (`manual/`) | A brand and sales manual and a training ebook outline, with no technical jargon. |
 | **Copy check** (`audit/findings.json`) | Problems found in existing text (yours or the skill's), each quoted with the fix. |
+| **The story** (`narrative/`) | Every message you sent that changed the product, word for word, the changes each one caused, and the product told in order as chapters. |
 | **The machine for an agent** (`system/`) | A file that describes the finished machine so an AI agent can run it day to day: what to do, when, and where to stop for a human review. |
 
 ## How to use the output

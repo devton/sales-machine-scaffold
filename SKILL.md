@@ -57,11 +57,13 @@ Invoke as `/sales-machine-scaffold <cmd>`. If commands are not parsed, read `<cm
 | `value-audit` | check copy, an article or a page against the Elements of Value and the rules | Workflow: value-audit |
 | `system-spec` | write the HCL spec of the finished machine as an agent-operated system | Workflow: system-spec |
 | `report` | build the final self-contained HTML audit report | Workflow: report |
+| `narrative` | turn an owner message into a verbatim, versioned entry; tell the product's story; `narrative backfill` for an existing workspace | Workflow: narrative |
 
 ### Default sequence
 
 `setup` -> `explore` -> `position` -> `machine` -> `loops` -> (`landing`, `article-ideas`, `manual`) -> `value-audit` -> `system-spec` -> `report`.
-`value-audit` also runs inside the review gate of every writing workflow; `system-spec` is
+`narrative` runs first whenever an owner message changes the product, then routes to the workflow
+that owns each file; `value-audit` also runs inside the review gate of every writing workflow; `system-spec` is
 refreshed whenever a stage, loop, routine or rule changes; `report` closes every run.
 
 ## Config
@@ -90,7 +92,8 @@ never hardcode these values. Schema (all strings are examples of shape, not defa
   "sayInstead": { "<word to avoid>": "<word to use>" },
   "internalOnly": ["<revenue levers>", "<internal metrics>"],
   "regulatedTopics": [ { "topic": "<e.g. identity checks>", "rule": "<the only true statement we make about it>" } ],
-  "batch": { "articlesPerRun": 3, "minSalesLane": 2 }
+  "batch": { "articlesPerRun": 3, "minSalesLane": 2 },
+  "narrative": { "owner": "<owner name>", "timezone": "<IANA zone>", "brief": "sources/owner-brief.md", "where": ["<where owner messages arrive>"] }
 }
 ```
 
@@ -142,6 +145,9 @@ sales-machine/
   system/README.md          system-spec: "this is a spec, not infrastructure", block guide
   system/operator.md        system-spec: standing instructions for the agent that runs it
   history/                  previous versions of overwritten files
+  narrative/beats.json      narrative: every owner beat, its points, versions and what was built
+  narrative/chapters/*.md   narrative: one file per turn of the story
+  narrative/narrative.md    narrative: the story told in order (the case)
   report/sales-machine-report.html   the final self-contained report
 ```
 
@@ -611,9 +617,12 @@ handoff "articles" {
      roles, a routine calendar (what runs when, which workflow, who receives it), workflow steps with
      their gates, and the HCL itself in an escaped `<pre>` block.
   10. **Audit:** every finding (file, rule, quote, fix), FAILs first, including the spec self-check.
-  11. **Hand-off:** what each role takes (publish article X, build page Y, add instrumentation Z),
+  11. **Narrative** (when `narrative/` exists): the chapters as a timeline (inline SVG or an
+      ordered list), each with its opening quote, before -> after, what was built and its turns;
+      then open `later` beats and the gaps from `narrative/beats.json`. Otherwise "not run yet".
+  12. **Hand-off:** what each role takes (publish article X, build page Y, add instrumentation Z),
       and every `[to confirm]` left in the workspace.
-  12. **Self-check** after writing: search the file for `<link`, `src="http`, `src="//`, `@import`,
+  13. **Self-check** after writing: search the file for `<link`, `src="http`, `src="//`, `@import`,
       `url(`; any hit is a FAIL to fix before delivery.
 - **Outputs:** `report/sales-machine-report.html`.
 - **Review gate:** self-check clean; opens offline; every section present (or marked "not run yet");
@@ -621,6 +630,33 @@ handoff "articles" {
 - **References:** Workflow: value-audit, Global review gate.
 
 ---
+
+## Workflow: narrative
+
+`id: sales-machine-scaffold.workflow.narrative`
+
+- **Goal:** build the product as a narrative: every owner message that changes it becomes a
+  verbatim, dated entry; its points become beats that version the sales machine and link what was
+  built; turns are grouped in chapters; the story can be told in order as a case.
+- **Scope:** runs first whenever an owner message changes the product, then routes each beat to the
+  workflow that owns the file. On demand: tell the story. Once: `backfill` an existing workspace.
+- **Triggers:** an owner message with a thesis, decision, correction, name, rule or "not now";
+  "tell the story", "how did we get here", "narrative as product", `narrative backfill`.
+- **Inputs:** the owner's messages verbatim with local time, `sources/owner-brief.md`,
+  `narrative/beats.json`, version headers, links to pull requests, deploys and artifacts.
+- **Invariants:** verbatim first; points and beats append-only; turns stay (status `turned`);
+  one change = one `history/` copy + one version header naming the beat, no number reused; built is
+  not live; `later` and `internal` beats never feed content.
+- **Procedure:** capture -> points `B<n>` -> beats `N-<nnn>` (one kind each) -> route and version ->
+  link what was built -> chapter (a thesis opens one) -> tell `narrative.md`. Full steps in
+  `workflows/narrative/SKILL.md`.
+- **Outputs:** brief (appended), `narrative/beats.json`, `narrative/chapters/*.md`,
+  `narrative/narrative.md`, versioned files with `history/` copies.
+- **Review gate:** every message in the brief before any change; every point in one beat; every
+  changed file versioned with its beat; every `turned` beat names its turner; content clean of
+  `later`/`internal`; `narrative.md` matches the chapters.
+- **References:** Reference: narrative (`reference/narrative.md`), Workflow: position, explore,
+  value-audit, report.
 
 ## Runbook: operating the machine
 
@@ -633,6 +669,8 @@ handoff "articles" {
 - **Periodically:** another `article-ideas` batch picked from the coverage gaps in the last report.
 - **When a rule changes:** update `config.json` first, run `value-audit` on every existing file,
   fix with history kept, then `report`.
+- **Every owner message that changes the product:** `narrative` first (capture, beat, route), then
+  the owning workflow, then `report`. A product built before this workflow: `narrative backfill` once.
 
 ## Global review gate
 
@@ -642,4 +680,5 @@ handoff "articles" {
 - [ ] Rolling-out features marked or omitted.
 - [ ] Value elements named and shown (2-4, >= 1 from level 3/4).
 - [ ] System spec in HCL is current, spec-only (no providers/resources/modules, no `${}`), references resolve.
+- [ ] Every owner message behind this run is in the brief verbatim; every changed file names its beat.
 - [ ] Report regenerated, self-contained, self-check clean.
