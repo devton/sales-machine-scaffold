@@ -106,11 +106,6 @@ source product: the files it read, every file it wrote, and the final report. Do
 [`sales-machine-report.html`](examples/workflow-blueprint.com/sales-machine/report/sales-machine-report.html)
 and open it in your browser to see what you will get (GitHub shows HTML files as code).
 
-## How this repository was built
-
-[`narrative/`](narrative/narrative.md) tells the story of this skill with its own `narrative`
-workflow: the owner's messages word for word, what each one changed, and the chapters.
-
 ## Technical docs
 
 For how it works under the hood:
