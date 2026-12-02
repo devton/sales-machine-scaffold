@@ -22,6 +22,7 @@ description: "pass/fail check of a piece of copy against the rules and the Eleme
      core value from `positioning.md`, in the buyer's word; flag a side-effect headline, a "not just"
      contrast, a mirrored slogan pair, an acronym hero, a hero over about 8 words, and inflated
      words ("senior", "complete", "world-class", hype verbs) not backed by a ledger fact.
+     On a page spec, flag every block over the landing word budget (quote it, give the cut version).
   5. Machine fit: persona, stage, loop hook, single next step, CTA.
   6. Append to `audit/findings.json`: `{file, verdict, findings:[{rule, quote, fix}]}`. Verdict PASS
      only with zero rule findings.

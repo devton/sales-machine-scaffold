@@ -78,7 +78,8 @@ Everything lands in a `sales-machine/` folder in your project. The main files:
 | **Positioning** (`positioning.md`) | What you are really selling, said in your customer's own word, who your main customer is, the one-line promise, what to say to each type of customer, and the words to use and avoid. |
 | **The machine** (`machine.md`, `loops.md`) | The six stages people go through, from finding you to bringing others, what signals they are ready to buy, and the loops that make growth compound. |
 | **Articles** (`articles/`) | Ready-to-edit articles, each written for one type of reader with one clear next step. |
-| **Page specs** (`landing/`) | What your home page, persona pages and integration pages should say, line by line. |
+| **Page specs** (`landing/`) | What your home page, persona pages and integration pages should say, line by line, with little text: a short hero and a word count per section. |
+| **Feature canvas** (`features/`) | New screens drawn before anyone writes code, one board per screen, with the decisions still open. Approve it, then hand it to whoever builds. |
 | **Team manual** (`manual/`) | A brand and sales manual and a training ebook outline, with no technical jargon. |
 | **Copy check** (`audit/findings.json`) | Problems found in existing text (yours or the skill's), each quoted with the fix. |
 | **The story** (`narrative/`) | Every message you sent that changed the product, word for word, the changes each one caused, and the product told in order as chapters. |

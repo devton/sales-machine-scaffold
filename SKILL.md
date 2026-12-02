@@ -134,8 +134,16 @@ never hardcode these values. Schema (all strings are examples of shape, not defa
     from its code or docs; never invented UI.
 12. **Review before change.** Nothing is published or applied by this skill. The owner reviews the
     report and decides; existing files are never overwritten without keeping the previous version
-    in `sales-machine/history/<file>-<date>`. `history/` is build material: it stays local, is never
+    in `sales-machine/history/<file>-<date>`; a second version on the same day adds a short tag
+    (`<file>-<date>-v3`, `<file>-<date>-store`). The new file's header names its version and the
+    `history/` file it replaced. `history/` is build material: it stays local, is never
     committed, zipped or shared, and is not read by `value-audit` or `report`.
+13. **Canvas before code.** A new feature or set of screens is drawn first as a canvas in
+    `sales-machine/features/`: one board per screen plus a 00 board with the page map, the design
+    rules and the open decisions; example data labelled as example; the product's own brand tokens;
+    marked "design only, nothing live". `features/README.md` lists each screen in one line and the
+    open decisions. The owner approves the canvas before anyone builds (building is a hand-off), and
+    machine stages that depend on it are marked "in design" until it ships.
 
 ## Workspace produced
 
@@ -156,6 +164,8 @@ sales-machine/
   system/README.md          system-spec: "this is a spec, not infrastructure", block guide
   system/operator.md        system-spec: standing instructions for the agent that runs it
   history/                  previous versions of overwritten files (local only, never committed or delivered)
+  features/README.md        canvas before code: screens, one line each, and open decisions
+  features/canvas/          the canvas: a 00 map board plus one board per screen (design only)
   narrative/beats.json      narrative: every owner beat, its points, versions and what was built
   narrative/chapters/*.md   narrative: one file per turn of the story
   narrative/narrative.md    narrative: the story told in order (the case)
@@ -415,6 +425,13 @@ The agent drafts and audits; people publish. The report's hand-off list says wha
   from `positioning.md` (about 2-6 words, buyer's word first, no acronym, no side effect, no "not
   just" contrast); the subtitle carries category + who delivers + main differentiator in one
   sentence; pages are short: every section must earn its place.
+- **Little text (word budget).** Count the visible words of every spec. Defaults: hero eyebrow <= 5
+  words, headline <= 8 (the core value), subtitle one sentence <= 20, line under the CTA <= 12; each
+  section a title <= 8 plus at most one lede <= 20; a card or step is a title plus one line <= 12;
+  FAQ <= 4 questions with answers <= 25; the whole home <= 600 words. Let the product visual (a
+  sample result, an animated diagram) carry the detail, and never repeat in a section what the hero
+  visual already shows. When the owner says "too much text", cut (about half) rather than reword,
+  and record the before/after word count.
 - **Procedure:**
   1. If current pages are given, list what each says and which persona/element it serves.
   2. **Home:** hero with the core value headline and its subtitle, sized to fill the first screen
@@ -427,13 +444,14 @@ The agent drafts and audits; people publish. The report's hand-off list says wha
      (named as the product names them), the products it goes well with. No fees or minimums. Skip
      sections that carry no value for the reader (e.g. a generic "how it works in 3 steps").
   5. Where there is a real choice, give A/B/C with a recommendation.
-  6. Each spec: section | copy | backing fact id | value element.
+  6. Each spec: section | copy | words | backing fact id | value element, with the page's total
+     words at the top; a section over budget is cut before the spec is written.
   7. **Owner edits win:** when the owner rewrites a headline or a word, apply it as written in every
      spec and add the replaced word to `config.sayInstead`.
 - **Outputs:** `landing/home.md`, `landing/persona-<id>.md`, `landing/integration-<slug>.md`.
 - **Review gate:** `value-audit` on every spec (including the core value check); hero leads with the
   core value in 2-6 words; CTA from config only; every line backed by a fact; no section without a
-  reason to be on the page.
+  reason to be on the page; every section and the whole page within the word budget.
 - **References:** Workflow: position, Workflow: value-audit, Reference: core value (`reference/core-value.md`).
 
 ## Workflow: manual
@@ -478,6 +496,7 @@ The agent drafts and audits; people publish. The report's hand-off list says wha
      core value from `positioning.md`, in the buyer's word; flag a side-effect headline, a "not just"
      contrast, a mirrored slogan pair, an acronym hero, a hero over about 8 words, and inflated
      words ("senior", "complete", "world-class", hype verbs) not backed by a ledger fact.
+     On a page spec, flag every block over the landing word budget (quote it, give the cut version).
   5. Machine fit: persona, stage, loop hook, single next step, CTA.
   6. Append to `audit/findings.json`: `{file, verdict, findings:[{rule, quote, fix}]}`. Verdict PASS
      only with zero rule findings.
@@ -780,4 +799,6 @@ handoff "articles" {
 - [ ] System spec in HCL is current, spec-only (no providers/resources/modules, no `${}`), references resolve.
 - [ ] Every owner message behind this run is in the brief verbatim; every changed file names its beat.
 - [ ] Every prospect's name, brand and examples stay in `proposals/<slug>/`; examples labelled "not confirmed".
+- [ ] Pages within the word budget (hero headline <= 8 words, one-line cards, home <= 600 words).
+- [ ] New features drawn as a canvas in `features/` and approved before any build hand-off.
 - [ ] Report regenerated, self-contained, self-check clean.
