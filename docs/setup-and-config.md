@@ -45,7 +45,7 @@ sales-machine/
   product-map.md   positioning.md   machine.md   loops.md
   articles/        landing/         manual/      audit/
   system/          report/          history/      narrative/
-  proposals/
+  proposals/       features/
 ```
 
 `history/` holds the previous version of every overwritten file. It is build material: it stays on
