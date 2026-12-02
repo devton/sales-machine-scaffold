@@ -6,7 +6,7 @@ Invoke as `/sales-machine-scaffold <cmd>`. If commands are not parsed, read `<cm
 |---|---|---|
 | `setup` | start a sales machine for a product, fill or change the config | [workflows/setup/SKILL.md](../workflows/setup/SKILL.md) |
 | `explore` | map what the product does and what is live, from code and docs | [workflows/explore/SKILL.md](../workflows/explore/SKILL.md) |
-| `position` | define who we talk to, the promise, the personas and the say/never-say rules | [workflows/position/SKILL.md](../workflows/position/SKILL.md) |
+| `position` | define what is really being sold (core value), who we talk to, the promise, the personas and the say/never-say rules | [workflows/position/SKILL.md](../workflows/position/SKILL.md) |
 | `machine` | design or review the 6 stages, lanes, buying signals, engine and metrics | [workflows/machine/SKILL.md](../workflows/machine/SKILL.md) |
 | `loops` | design or measure growth loops (integrations, invites, content) | [workflows/loops/SKILL.md](../workflows/loops/SKILL.md) |
 | `article-ideas` | draft a batch of ready articles | [workflows/article-ideas/SKILL.md](../workflows/article-ideas/SKILL.md) |

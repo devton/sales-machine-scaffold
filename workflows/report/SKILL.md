@@ -24,7 +24,7 @@ description: "one self-contained HTML file that shows the whole sales machine an
 - **Procedure:**
   1. **Summary:** product, date, overall verdict (PASS / FAIL counts from the audit), top 5 actions.
   2. **Product map:** features table with status chips (live / rolling out / internal) and the fact ledger.
-  3. **Positioning:** promise, flagship, persona matrix, headline facts, say / never-say.
+  3. **Positioning:** core value (with the owner's confirmation status), promise, flagship, persona matrix, headline facts, say / never-say.
   4. **Machine:** inline SVG of the 6 stages (lanes split at 04, arrow back from 06 to 01), then
      each stage with entry/exit events, value elements and metric.
   5. **Loops:** inline SVG of the three loops, metric, instrumentation gaps.

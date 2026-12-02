@@ -8,7 +8,7 @@ workspace, and every other command reads from them.
 1. **Reads** the local files you point it to (README, docs index, existing marketing copy) and
    prefills what it can.
 2. **Asks you once**, in a single message, only for what it could not read: the access model and
-   the main call to action, the flagship customer, the personas, words to never use, regulated
+   what the customer really pays for (the core value), the main call to action, the flagship customer, the personas, words to never use, regulated
    topics and anything internal-only.
 3. **Writes** `sales-machine/config.json` and the workspace folders.
 
@@ -21,7 +21,7 @@ See [`config.example.json`](../config.example.json) for the full shape.
 
 | Field | What it holds |
 |---|---|
-| `product` | name, one-line promise, category |
+| `product` | name, one-line promise, category, and the core value: what the customer really pays for, in their own word, who delivers it, and whether the owner confirmed it |
 | `language` | language of public content, of team material, and any secondary languages |
 | `sources` | local folders and files: code, docs, release notes, feature flags, notes |
 | `access` | `invite-only`, `open` or `waitlist`; the primary and secondary CTA; CTAs that are forbidden |

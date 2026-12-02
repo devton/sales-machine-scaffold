@@ -95,7 +95,7 @@ description: "build the product as a narrative: every loose owner message become
   - built-but-not-live beats are not presented as live anywhere;
   - `narrative.md` has one paragraph per chapter, in order, and matches the chapter files.
 - **References:** Reference: narrative (`reference/narrative.md`), Workflow: position, Workflow:
-  explore, Workflow: value-audit, Workflow: report, Global hard rules 2, 3 and 11.
+  explore, Workflow: value-audit, Workflow: report, Global hard rules 2, 3 and 12.
 
 
 ---

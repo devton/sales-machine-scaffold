@@ -5,6 +5,24 @@
 The skill does not invent a sales method. It puts together a few well-known frameworks and turns
 each into a rule or a field that the workflows check.
 
+## Core value first
+
+Learned from real runs: copy lands only once it names the one thing the customer actually pays
+for, in the word the buyer uses, before anything else. Drafts tend to lead with a side effect
+("you focus on your business"), a differentiator against competitors ("not just alerts") or the
+industry acronym, and they get long. The fix is a step, not a better sentence:
+
+- `position` starts by naming the core value and sorting every other message into differentiator,
+  category or side effect. Only the core value may be the headline.
+- Headlines are short (about 2-6 words) and plain; the subtitle carries the category and the
+  differentiator.
+- Inflated words ("senior", "complete", "world-class") are replaced by who does the work
+  ("specialists") and the facts that prove it.
+- The owner confirms the core value before content is written, and the owner's wording wins.
+
+Used in: `setup` (asks for it), `position`, `landing`, `value-audit`. Full method and a worked
+example in [`reference/core-value.md`](../reference/core-value.md).
+
 ## Product-led growth (PLG)
 
 From Wes Bush, *Product-Led Growth* (2019), and common PLG practice.

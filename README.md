@@ -75,7 +75,7 @@ Everything lands in a `sales-machine/` folder in your project. The main files:
 | You get | What it is |
 |---|---|
 | **The report** (`report/sales-machine-report.html`) | One page that sums up everything: the machine, the diagrams, what is covered, what is missing, the problems found, and the list of questions still open. Opens in any browser, offline. **Start here.** |
-| **Positioning** (`positioning.md`) | Who your main customer is, the one-line promise, what to say to each type of customer, and the words to use and avoid. |
+| **Positioning** (`positioning.md`) | What you are really selling, said in your customer's own word, who your main customer is, the one-line promise, what to say to each type of customer, and the words to use and avoid. |
 | **The machine** (`machine.md`, `loops.md`) | The six stages people go through, from finding you to bringing others, what signals they are ready to buy, and the loops that make growth compound. |
 | **Articles** (`articles/`) | Ready-to-edit articles, each written for one type of reader with one clear next step. |
 | **Page specs** (`landing/`) | What your home page, persona pages and integration pages should say, line by line. |

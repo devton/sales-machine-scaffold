@@ -23,7 +23,7 @@ Invoke as `/sales-machine-scaffold <cmd>`. The default order is the order of thi
 |---|---|---|
 | `setup` | collects the product-specific values | `config.json`, workspace folders |
 | `explore` | maps every feature from the code and docs: name as the UI shows it, job, persona, live / rolling out / internal, value delivered | `product-map.md` with the fact ledger (`F-001 \| claim \| source \| status`) and the content gaps |
-| `position` | defines the flagship customer, the promise, the persona matrix, headline facts and the say / never-say table | `positioning.md` |
+| `position` | finds the core value (what is really being sold, in the buyer's word), then defines the flagship customer, the promise, the persona matrix, headline facts and the say / never-say table | `positioning.md` |
 | `machine` | designs the 6 stages (Feed, Attract, Activate, Qualify, Convert, Feed back), the two lanes, buying signals, the engine and the metrics | `machine.md` |
 | `loops` | designs the integrations, invites and content loops, each with steps, owner, metric and missing instrumentation | `loops.md` |
 | `article-ideas` | drafts ready articles from the coverage gaps, each with persona, stage, loop, value elements, CTA, media plan and FAQ | `articles/<date>/*.md`, `articles/index.json` |

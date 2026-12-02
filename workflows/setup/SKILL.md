@@ -14,8 +14,9 @@ description: "create `sales-machine/config.json` and the workspace with only con
 - **Invariants:** global rules; empty fields stay `"[to confirm]"`; no secrets in any file.
 - **Procedure:**
   1. Read the local sources (README, docs index, existing marketing copy) to prefill the config.
-  2. Ask the owner, in ONE message, only for what could not be read: access mode + CTA, flagship
-     customer, personas, forbidden words, regulated topics, internal-only items.
+  2. Ask the owner, in ONE message, only for what could not be read: what the customer really pays
+     for (the core value, in their own word), access mode + CTA, flagship customer, personas,
+     forbidden words (including inflated ones they dislike), regulated topics, internal-only items.
   3. Write `config.json` and create the workspace folders.
 - **Outputs:** `sales-machine/config.json`, empty workspace tree.
 - **Review gate:** JSON valid; every `neverSay`/`forbiddenCtas` entry came from the owner or a
