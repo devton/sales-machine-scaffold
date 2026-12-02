@@ -17,12 +17,16 @@ description: "pass/fail check of a piece of copy against the rules and the Eleme
   2. Rules: `neverSay`, `forbiddenCtas`, `internalOnly`, regulated wording, customer names, rolling-out shown as live.
   3. Value: list elements actually shown (with the sentence); check 2-4 and >= 1 from level 3/4; flag
      Acceptable price or Regulatory compliance used as selling points.
-  4. Machine fit: persona, stage, loop hook, single next step, CTA.
-  5. Append to `audit/findings.json`: `{file, verdict, findings:[{rule, quote, fix}]}`. Verdict PASS
+  4. Core value and wording (`reference/core-value.md`): the headline or opening line leads with the
+     core value from `positioning.md`, in the buyer's word; flag a side-effect headline, a "not just"
+     contrast, a mirrored slogan pair, an acronym hero, a hero over about 8 words, and inflated
+     words ("senior", "complete", "world-class", hype verbs) not backed by a ledger fact.
+  5. Machine fit: persona, stage, loop hook, single next step, CTA.
+  6. Append to `audit/findings.json`: `{file, verdict, findings:[{rule, quote, fix}]}`. Verdict PASS
      only with zero rule findings.
 - **Outputs:** findings in `audit/findings.json` (and the fixed text when asked).
 - **Review gate:** every finding has a quote and a fix.
-- **References:** Global hard rules, Reference: B2B Elements of Value.
+- **References:** Global hard rules, Reference: B2B Elements of Value, Reference: core value (`reference/core-value.md`).
 
 
 ---

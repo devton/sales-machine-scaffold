@@ -48,7 +48,7 @@ Invoke as `/sales-machine-scaffold <cmd>`. If commands are not parsed, read `<cm
 |---|---|---|
 | `setup` | start a sales machine for a product, fill or change the config | Workflow: setup |
 | `explore` | map what the product does and what is live, from code and docs | Workflow: explore |
-| `position` | define who we talk to, the promise, the personas and the say/never-say rules | Workflow: position |
+| `position` | define what is really being sold (core value), who we talk to, the promise, the personas and the say/never-say rules | Workflow: position |
 | `machine` | design or review the 6 stages, lanes, buying signals, engine and metrics | Workflow: machine |
 | `loops` | design or measure growth loops (integrations, invites, content) | Workflow: loops |
 | `article-ideas` | draft a batch of ready articles | Workflow: article-ideas |
@@ -73,7 +73,8 @@ never hardcode these values. Schema (all strings are examples of shape, not defa
 
 ```json
 {
-  "product": { "name": "<ProductName>", "tagline": "<one-line promise>", "category": "<what it is in 3 words>" },
+  "product": { "name": "<ProductName>", "tagline": "<one-line promise>", "category": "<what it is in 3 words>",
+               "coreValue": { "word": "<what the customer pays for, in the buyer's everyday word>", "deliveredBy": "<who delivers it>", "confirmedByOwner": false } },
   "language": { "content": "en", "team": "en", "secondaryContent": [] },
   "sources": {
     "code": ["<local folder>"], "docs": ["<local folder or file>"], "releaseNotes": ["<local file>"],
@@ -118,11 +119,16 @@ never hardcode these values. Schema (all strings are examples of shape, not defa
    for the whole product.
 8. **Job over feature.** Copy talks about the reader's job and outcome; the product appears as the
    way to do it. Simple, short sentences, no jargon, no hype.
-9. **Value elements.** Selling copy names and shows 2-4 B2B Elements of Value (reference below),
+9. **Core value first.** Every headline leads with what is really being sold (`config.product.coreValue`,
+   found in `position`), in the buyer's everyday word: short (about 2-6 words), plain, never a side
+   effect, a "not just" contrast or a category acronym. No inflated titles or adjectives ("senior",
+   "complete", "world-class"): say who does the work and let ledger facts prove it. When the owner
+   rewrites a headline or a word, their wording wins. See `reference/core-value.md`.
+10. **Value elements.** Selling copy names and shows 2-4 B2B Elements of Value (reference below),
    at least one from level 3 or 4. Never sell Acceptable price; never sell Regulatory compliance.
-10. **Real UI only.** Any description or sketch of the product copies names, labels and values
+11. **Real UI only.** Any description or sketch of the product copies names, labels and values
     from its code or docs; never invented UI.
-11. **Review before change.** Nothing is published or applied by this skill. The owner reviews the
+12. **Review before change.** Nothing is published or applied by this skill. The owner reviews the
     report and decides; existing files are never overwritten without keeping the previous version
     in `sales-machine/history/<file>-<date>`. `history/` is build material: it stays local, is never
     committed, zipped or shared, and is not read by `value-audit` or `report`.
@@ -178,6 +184,14 @@ Default elements per stage (tune in `positioning.md` with product facts):
 
 Do not use elements you cannot prove from the sources (often Stability, Social responsibility).
 
+## Reference: core value
+
+Full method in `reference/core-value.md`. In short: find the one thing the customer pays for and
+would miss first (the core value), name it in the buyer's everyday word, and lead every headline
+with it. Sort every other message as differentiator (subtitle), category or acronym (eyebrow or
+subtitle) or side effect (body only). Headlines about 2-6 words; no inflated words; the owner
+confirms the core value before content is written, and owner rewrites are applied as written.
+
 ## Reference: role contracts
 
 | Role | Owns | Stages | Hands off |
@@ -203,8 +217,9 @@ The agent drafts and audits; people publish. The report's hand-off list says wha
 - **Invariants:** global rules; empty fields stay `"[to confirm]"`; no secrets in any file.
 - **Procedure:**
   1. Read the local sources (README, docs index, existing marketing copy) to prefill the config.
-  2. Ask the owner, in ONE message, only for what could not be read: access mode + CTA, flagship
-     customer, personas, forbidden words, regulated topics, internal-only items.
+  2. Ask the owner, in ONE message, only for what could not be read: what the customer really pays
+     for (the core value, in their own word), access mode + CTA, flagship customer, personas,
+     forbidden words (including inflated ones they dislike), regulated topics, internal-only items.
   3. Write `config.json` and create the workspace folders.
 - **Outputs:** `sales-machine/config.json`, empty workspace tree.
 - **Review gate:** JSON valid; every `neverSay`/`forbiddenCtas` entry came from the owner or a
@@ -242,27 +257,42 @@ The agent drafts and audits; people publish. The report's hand-off list says wha
 
 `id: sales-machine-scaffold.workflow.position`
 
-- **Goal:** one positioning everyone writes from: who we talk to first, the promise, personas, principles and say/never-say.
+- **Goal:** one positioning everyone writes from: the core value (what is really being sold), who we talk to first, the promise, personas, principles and say/never-say.
 - **Scope:** applies to brand positioning and its updates. Does not design the funnel.
 - **Triggers:** "position the product", "who do we talk to", "rewrite the promise", persona matrix work.
-- **Inputs:** `product-map.md`, `config.flagship`, `config.personas`, `config.lanes`.
-- **Invariants:** the tagline says what the product does (category + outcome), not a vague result;
-  each headline benefit maps to one value element; personas come from real use, not wishes.
+- **Inputs:** `product-map.md`, `config.product.coreValue`, `config.flagship`, `config.personas`, `config.lanes`.
+- **Invariants:** the promise and every headline lead with the core value, in the buyer's everyday
+  word (not a side effect, a differentiator or a category acronym); headlines are short (about 2-6
+  words) and plain (no inflated titles like "senior" or "complete"); the tagline says what the
+  product does (category + outcome), not a vague result; each headline benefit maps to one value
+  element; personas come from real use, not wishes; when the owner names the value, their words win.
 - **Procedure:**
+  0. **Core value** (`reference/core-value.md`): what the customer pays for and would miss first if
+     it stopped, named in the buyer's everyday word, plus who delivers it. Sort every candidate
+     message into core value / differentiator / category / side effect; only the core value may be
+     the headline. Propose up to 3 headlines of 2-6 words with the core value word first, and ask the
+     owner to pick or rewrite before any landing, article or manual is written. Until then it is
+     `[to confirm]`.
   1. **Flagship customer:** the one the home page talks to first (who, what they lose today, what
      changes). Everyone else comes after.
-  2. **Promise:** one sentence "we do X so you stop Y", plus 3-5 tagline options; recommend one and say why.
+  2. **Promise:** one sentence "we do X so you stop Y", where X is the core value, plus 3-5 tagline
+     options; recommend one and say why. The promise is not a side effect ("you focus on your
+     business") nor a contrast with competitors ("not just Y").
   3. **Persona matrix:** persona | job to be done | lane | first value moment | elements of value |
      proof (ledger fact). Flag overlaps (two personas with the same job) and propose a merge.
   4. **Headline facts:** 3-5 short benefit labels (about 20 characters) each with "what it means for who decides".
   5. **Principles:** sell ease and peace of mind to the decider, show before it runs, job over
      feature, tone rules, the access model (CTA).
-  6. **Say / never-say table** from `neverSay`, `sayInstead`, `regulatedTopics`, `access`.
+  6. **Say / never-say table** from `neverSay`, `sayInstead`, `regulatedTopics`, `access`, plus the
+     inflated words found in the sources ("senior", "complete", "world-class"...) with a plain
+     replacement ("specialists", "specialized team"); add them to `config.sayInstead`.
   7. Keep the lane split internal: pages do not show "lanes", the team uses them to serve.
 - **Outputs:** `positioning.md`.
-- **Review gate:** every benefit has a ledger fact; at least one level 3 or 4 element per persona;
-  no forbidden word; flagship appears before any other persona.
-- **References:** Workflow: explore, Reference: B2B Elements of Value.
+- **Review gate:** core value named in one buyer word, sorted against differentiator, category and
+  side effect, and confirmed by the owner (or `[to confirm]` and first in the hand-off); promise and
+  recommended headline lead with it; every benefit has a ledger fact; at least one level 3 or 4
+  element per persona; no forbidden or inflated word; flagship appears before any other persona.
+- **References:** Workflow: explore, Reference: B2B Elements of Value, Reference: core value (`reference/core-value.md`).
 
 ## Workflow: machine
 
@@ -366,20 +396,30 @@ The agent drafts and audits; people publish. The report's hand-off list says wha
 - **Triggers:** "landing", "home page", "persona page", "integration page", "hero copy".
 - **Inputs:** `positioning.md`, `product-map.md`, `config.integrations`, existing landing copy if given as a local file.
 - **Invariants:** reuse what the current pages and the product already show before inventing a
-  layout; any product depiction is described from the real UI.
+  layout; any product depiction is described from the real UI; the hero headline is the core value
+  from `positioning.md` (about 2-6 words, buyer's word first, no acronym, no side effect, no "not
+  just" contrast); the subtitle carries category + who delivers + main differentiator in one
+  sentence; pages are short: every section must earn its place.
 - **Procedure:**
   1. If current pages are given, list what each says and which persona/element it serves.
-  2. **Home:** short hero with what we do; 3-5 headline facts; one real product visual (described);
-     persona grid; products; articles; a single primary CTA. No pricing, no lane labels.
+  2. **Home:** hero with the core value headline and its subtitle, sized to fill the first screen
+     (nothing cut off below it); 3-5 headline facts; one real product visual (described); the
+     entry paths per persona; proof; a single primary CTA with its form. Aim for about 5-7 sections
+     and short blocks of text; move catalogs, long FAQs and history to their own pages. No pricing,
+     no lane labels.
   3. **Persona pages:** who it is for, what it does, the job, sections reused from product pages.
   4. **Integration sub-pages:** one per live provider: what a user can do with it, the steps it adds
      (named as the product names them), the products it goes well with. No fees or minimums. Skip
      sections that carry no value for the reader (e.g. a generic "how it works in 3 steps").
   5. Where there is a real choice, give A/B/C with a recommendation.
   6. Each spec: section | copy | backing fact id | value element.
+  7. **Owner edits win:** when the owner rewrites a headline or a word, apply it as written in every
+     spec and add the replaced word to `config.sayInstead`.
 - **Outputs:** `landing/home.md`, `landing/persona-<id>.md`, `landing/integration-<slug>.md`.
-- **Review gate:** `value-audit` on every spec; CTA from config only; every line backed by a fact.
-- **References:** Workflow: position, Workflow: value-audit.
+- **Review gate:** `value-audit` on every spec (including the core value check); hero leads with the
+  core value in 2-6 words; CTA from config only; every line backed by a fact; no section without a
+  reason to be on the page.
+- **References:** Workflow: position, Workflow: value-audit, Reference: core value (`reference/core-value.md`).
 
 ## Workflow: manual
 
@@ -418,12 +458,16 @@ The agent drafts and audits; people publish. The report's hand-off list says wha
   2. Rules: `neverSay`, `forbiddenCtas`, `internalOnly`, regulated wording, customer names, rolling-out shown as live.
   3. Value: list elements actually shown (with the sentence); check 2-4 and >= 1 from level 3/4; flag
      Acceptable price or Regulatory compliance used as selling points.
-  4. Machine fit: persona, stage, loop hook, single next step, CTA.
-  5. Append to `audit/findings.json`: `{file, verdict, findings:[{rule, quote, fix}]}`. Verdict PASS
+  4. Core value and wording (`reference/core-value.md`): the headline or opening line leads with the
+     core value from `positioning.md`, in the buyer's word; flag a side-effect headline, a "not just"
+     contrast, a mirrored slogan pair, an acronym hero, a hero over about 8 words, and inflated
+     words ("senior", "complete", "world-class", hype verbs) not backed by a ledger fact.
+  5. Machine fit: persona, stage, loop hook, single next step, CTA.
+  6. Append to `audit/findings.json`: `{file, verdict, findings:[{rule, quote, fix}]}`. Verdict PASS
      only with zero rule findings.
 - **Outputs:** findings in `audit/findings.json` (and the fixed text when asked).
 - **Review gate:** every finding has a quote and a fix.
-- **References:** Global hard rules, Reference: B2B Elements of Value.
+- **References:** Global hard rules, Reference: B2B Elements of Value, Reference: core value (`reference/core-value.md`).
 
 ## Workflow: system-spec
 
@@ -605,7 +649,7 @@ handoff "articles" {
 - **Procedure:**
   1. **Summary:** product, date, overall verdict (PASS / FAIL counts from the audit), top 5 actions.
   2. **Product map:** features table with status chips (live / rolling out / internal) and the fact ledger.
-  3. **Positioning:** promise, flagship, persona matrix, headline facts, say / never-say.
+  3. **Positioning:** core value (with the owner's confirmation status), promise, flagship, persona matrix, headline facts, say / never-say.
   4. **Machine:** inline SVG of the 6 stages (lanes split at 04, arrow back from 06 to 01), then
      each stage with entry/exit events, value elements and metric.
   5. **Loops:** inline SVG of the three loops, metric, instrumentation gaps.
@@ -679,6 +723,7 @@ handoff "articles" {
 - [ ] Only ledger facts; unknowns written `[to confirm]`.
 - [ ] No customer names, no `neverSay`, no `internalOnly`, no forbidden CTA.
 - [ ] Rolling-out features marked or omitted.
+- [ ] Core value confirmed by the owner (or `[to confirm]` at the top of the hand-off); every headline leads with it, short and plain.
 - [ ] Value elements named and shown (2-4, >= 1 from level 3/4).
 - [ ] System spec in HCL is current, spec-only (no providers/resources/modules, no `${}`), references resolve.
 - [ ] Every owner message behind this run is in the brief verbatim; every changed file names its beat.

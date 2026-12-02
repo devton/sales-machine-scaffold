@@ -17,7 +17,7 @@
     },
     {
       "name": "position",
-      "description": "define who we talk to, the promise, the personas and the say/never-say rules",
+      "description": "define what is really being sold (core value), who we talk to, the promise, the personas and the say/never-say rules",
       "skill": "workflows/position/SKILL.md"
     },
     {

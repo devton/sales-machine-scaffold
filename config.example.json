@@ -2,7 +2,12 @@
   "product": {
     "name": "<ProductName>",
     "tagline": "<one-line promise>",
-    "category": "<what it is in 3 words>"
+    "category": "<what it is in 3 words>",
+    "coreValue": {
+      "word": "<what the customer pays for, in the buyer's everyday word>",
+      "deliveredBy": "<who delivers it>",
+      "confirmedByOwner": false
+    }
   },
   "language": {
     "content": "en",
@@ -78,7 +83,8 @@
     "<unreleased features as live>"
   ],
   "sayInstead": {
-    "<word to avoid>": "<word to use>"
+    "<word to avoid>": "<word to use>",
+    "<inflated word, e.g. senior>": "<plain word, e.g. specialists>"
   },
   "internalOnly": [
     "<revenue levers>",
