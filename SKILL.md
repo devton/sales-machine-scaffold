@@ -1,6 +1,6 @@
 ---
 name: sales-machine-scaffold
-description: "Build a product-led sales machine for any product with zero dependencies (local files only): explore the product, position it, design the 6-stage machine and growth loops, draft articles, landing specs and the sales manual, and close with an HCL spec of the finished machine as an agent-operated system plus one self-contained HTML audit report."
+description: "Build a product-led sales machine for any product with zero dependencies (local files only): explore the product, position it, design the 6-stage machine and growth loops, draft articles, landing specs and the sales manual, apply the product to one prospect in a self-contained proposal canvas, and close with an HCL spec of the finished machine as an agent-operated system plus one self-contained HTML audit report."
 ---
 
 # Sales Machine Scaffold
@@ -58,13 +58,15 @@ Invoke as `/sales-machine-scaffold <cmd>`. If commands are not parsed, read `<cm
 | `system-spec` | write the HCL spec of the finished machine as an agent-operated system | Workflow: system-spec |
 | `report` | build the final self-contained HTML audit report | Workflow: report |
 | `narrative` | turn an owner message into a verbatim, versioned entry; tell the product's story; `narrative backfill` for an existing workspace | Workflow: narrative |
+| `proposal` | apply the product to one prospect's business under its brand: canvas with screens, gaps, options A/B/C, the machine run on the prospect and its open questions | Workflow: proposal |
 
 ### Default sequence
 
 `setup` -> `explore` -> `position` -> `machine` -> `loops` -> (`landing`, `article-ideas`, `manual`) -> `value-audit` -> `system-spec` -> `report`.
 `narrative` runs first whenever an owner message changes the product, then routes to the workflow
 that owns each file; `value-audit` also runs inside the review gate of every writing workflow; `system-spec` is
-refreshed whenever a stage, loop, routine or rule changes; `report` closes every run.
+refreshed whenever a stage, loop, routine or rule changes; `proposal` runs on demand, per prospect,
+once `position` and `machine` exist; `report` closes every run.
 
 ## Config
 
@@ -94,7 +96,9 @@ never hardcode these values. Schema (all strings are examples of shape, not defa
   "internalOnly": ["<revenue levers>", "<internal metrics>"],
   "regulatedTopics": [ { "topic": "<e.g. identity checks>", "rule": "<the only true statement we make about it>" } ],
   "batch": { "articlesPerRun": 3, "minSalesLane": 2 },
-  "narrative": { "owner": "<owner name>", "timezone": "<IANA zone>", "brief": "sources/owner-brief.md", "where": ["<where owner messages arrive>"] }
+  "narrative": { "owner": "<owner name>", "timezone": "<IANA zone>", "brief": "sources/owner-brief.md", "where": ["<where owner messages arrive>"] },
+  "proposals": { "capabilities": "<local file: what the product does today, by area, with switches>",
+                 "prospectSources": "sources/prospects", "formats": ["collect", "access", "release", "operate"] }
 }
 ```
 
@@ -108,7 +112,7 @@ never hardcode these values. Schema (all strings are examples of shape, not defa
 3. **Rollout honesty.** A feature behind an off flag, merged but not released, or not documented
    as released is "rolling out" or left out. Never presented as live.
 4. **No customer names**, nor their clients. Integration content names the PROVIDER, never the
-   customer who uses it.
+   customer who uses it. A prospect's name, brand and examples live only in `proposals/<slug>/`.
 5. **Never state** anything in `config.neverSay` (by default: prices, plans, tiers, limits, "free",
    "trial") nor anything in `config.internalOnly` (revenue levers, internal numbers).
 6. **CTA discipline.** Every call to action uses `config.access.primaryCta`; never one from
@@ -155,6 +159,10 @@ sales-machine/
   narrative/beats.json      narrative: every owner beat, its points, versions and what was built
   narrative/chapters/*.md   narrative: one file per turn of the story
   narrative/narrative.md    narrative: the story told in order (the case)
+  proposals/index.json      proposal: every prospect, version, formats, recommended option, status
+  proposals/gaps.json       proposal: gaps register across prospects (internal)
+  proposals/<slug>/proposal.md   proposal: the source of one prospect's proposal
+  proposals/<slug>/canvas.html   proposal: the self-contained canvas for that prospect
   report/sales-machine-report.html   the final self-contained report
 ```
 
@@ -197,7 +205,7 @@ confirms the core value before content is written, and owner rewrites are applie
 | Role | Owns | Stages | Hands off |
 |---|---|---|---|
 | Content and brand | articles, pages, tone | 01, 02, 06 | lead-ready pages to Sales |
-| Sales / BizDev | invites of the assisted lane, leads, closing | 02, 04, 05 | integration requests to Product |
+| Sales / BizDev | invites of the assisted lane, leads, proposals, closing | 02, 04, 05 | integration requests and proposal gaps to Product |
 | Customer success | unblocking accounts, asking which providers they use | 03, 04, 06 | provider list to Product, stories to Content |
 | Product | in-app path, onboarding, integrations | 03, 04, 06 | release notes to Content |
 | Agent (this skill) | drafts, analyses, audit, report | all | the report to the owner |
@@ -314,7 +322,9 @@ The agent drafts and audits; people publish. The report's hand-off list says wha
   4. **04 Qualify:** one guided checklist per lane up to the first real value, ending in the lane's
      buying signal (`config.lanes[].buyingSignal`). Regulated steps appear only in the lane that needs them.
   5. **05 Convert:** the signal turns the account into a lead with goal, path and providers; the team
-     talks to someone already using it; customer = first real purchase.
+     talks to someone already using it; customer = first real purchase. In the assisted lane the
+     team's artifact is a `proposal`: the prospect's own business working under its brand, options
+     A/B/C, then a pilot; measure prospect -> proposal -> validated option -> pilot -> first real charge.
   6. **06 Feed back:** growth loops (run `loops`).
   7. **Engine (spec only):** a periodic check per account that records each milestone with its real
      time, sends the right message per stage, and measures conversion and time between stages.
@@ -346,9 +356,14 @@ The agent drafts and audits; people publish. The report's hand-off list says wha
      queue -> activate and get their own invites.
   3. **Content loop:** real uses (anonymized) -> templates and articles -> new access requests -> new
      accounts create new uses.
-  4. **Metric:** new access requests per monthly activated cohort, per loop. List the instrumentation
+  4. **Proposals loop** (when the assisted lane sells with proposals): each proposal lists its gaps ->
+     the gaps register counts how many prospects need each -> Product builds the most needed as a
+     generic piece -> the next proposal shows it as "already exists" and option A gets smaller, so
+     more prospects say yes. Metric: share of `already exists` screens per proposal, and proposals to
+     validated options. The register is internal.
+  5. **Metric:** new access requests per monthly activated cohort, per loop. List the instrumentation
      each loop needs (referrer stored, providers asked, invite source recorded) and what is missing.
-  5. **Rule for all content:** every piece gives the reader a reason to feed a loop (name a provider,
+  6. **Rule for all content:** every piece gives the reader a reason to feed a loop (name a provider,
      invite someone, start from a template), not only to sign up.
 - **Outputs:** `loops.md` (the report draws the three loops as inline SVG).
 - **Review gate:** each loop closes; metric defined; instrumentation gaps listed with owner role.
@@ -455,7 +470,8 @@ The agent drafts and audits; people publish. The report's hand-off list says wha
 - **Invariants:** quote the exact text behind each finding; never "fix" by adding unproven claims.
 - **Procedure:**
   1. Facts: every product claim maps to a ledger fact; mark unmatched ones.
-  2. Rules: `neverSay`, `forbiddenCtas`, `internalOnly`, regulated wording, customer names, rolling-out shown as live.
+  2. Rules: `neverSay`, `forbiddenCtas`, `internalOnly`, regulated wording, customer names, rolling-out shown as live,
+     a prospect's name or brand outside `proposals/<slug>/`.
   3. Value: list elements actually shown (with the sentence); check 2-4 and >= 1 from level 3/4; flag
      Acceptable price or Regulatory compliance used as selling points.
   4. Core value and wording (`reference/core-value.md`): the headline or opening line leads with the
@@ -503,7 +519,8 @@ The agent drafts and audits; people publish. The report's hand-off list says wha
      and what fires when it is met.
   6. `loop` blocks (integrations, invites, content) with `steps`, `owner`, `metric`, `feeds`.
   7. `workflow` blocks for every recurring job of the running machine (article batch, release
-     sweep, lead hand-off, coverage review, rule-change sweep, report refresh), each with `inputs`,
+     sweep, lead hand-off, coverage review, rule-change sweep, report refresh, and a prospect
+     proposal with its gaps sweep when the assisted lane uses proposals), each with `inputs`,
      ordered `step` blocks (`does`, `uses`), `outputs`, `review_gate`.
   8. `routine` blocks: when each workflow runs (`schedule` as text such as `"daily 19:00 <tz>"`,
      `"weekly mon 09:00 <tz>"` or `on = event.<name>`), `agent`, `runs`, `delivers_to`.
@@ -665,9 +682,12 @@ handoff "articles" {
   11. **Narrative** (when `narrative/` exists): the chapters as a timeline (inline SVG or an
       ordered list), each with its opening quote, before -> after, what was built and its turns;
       then open `later` beats and the gaps from `narrative/beats.json`. Otherwise "not run yet".
-  12. **Hand-off:** what each role takes (publish article X, build page Y, add instrumentation Z),
+  12. **Proposals** (when `proposals/` exists): one row per prospect from `proposals/index.json`
+      (slug, version, formats, recommended option, status) linking the canvas by its plain path, then
+      the gaps register sorted by how many prospects need each. Otherwise "not run yet".
+  13. **Hand-off:** what each role takes (publish article X, build page Y, add instrumentation Z),
       and every `[to confirm]` left in the workspace.
-  13. **Self-check** after writing: search the file for `<link`, `src="http`, `src="//`, `@import`,
+  14. **Self-check** after writing: search the file for `<link`, `src="http`, `src="//`, `@import`,
       `url(`; any hit is a FAIL to fix before delivery.
 - **Outputs:** `report/sales-machine-report.html`.
 - **Review gate:** self-check clean; opens offline; every section present (or marked "not run yet");
@@ -703,6 +723,35 @@ handoff "articles" {
 - **References:** Reference: narrative (`reference/narrative.md`), Workflow: position, explore,
   value-audit, report.
 
+## Workflow: proposal
+
+`id: sales-machine-scaffold.workflow.proposal`
+
+- **Goal:** one proposal per prospect that shows the product working for that prospect's business,
+  under its brand, with the gaps, a recommended option and the sales machine run on the prospect.
+- **Scope:** on demand, when the owner names a prospect or an assisted access request asks for its
+  own version. Writes only under `proposals/`. Building the pilot, shooting a running product,
+  publishing the canvas and contacting the prospect are hand-off items.
+- **Triggers:** "proposal for <prospect>", "do the same for <prospect>", "could <prospect> use it?".
+- **Inputs:** owner message verbatim, local snapshot `sources/prospects/<slug>/`,
+  `config.proposals.capabilities`, product ledger, `positioning.md`, `machine.md`, `loops.md`,
+  `proposals/index.json`, `proposals/gaps.json`.
+- **Invariants:** proposal first, nothing built before the owner picks an option; prospect facts only
+  from its pages (`P-01..`), the rest labelled as examples and asked; brand from the prospect's files;
+  real UI, gaps never drawn as working, live screens never redesigned; landing, buyer, operator and
+  today lanes; the prospect's name stays in `proposals/<slug>/`; one canvas per prospect, versioned.
+- **Procedure:** capture (narrative beat) -> read the prospect (ledger `P-`) -> frame the use in three
+  lines and pick offer formats -> plan 10-15 screens per lane -> shots or slots -> gaps (register) and
+  options A/B/C -> the machine run on the prospect -> pitch and open questions -> write proposal.md +
+  canvas.html + index -> rounds in place -> hand-offs on validation. Full steps in
+  `workflows/proposal/SKILL.md`.
+- **Outputs:** `proposals/<slug>/proposal.md`, `proposals/<slug>/canvas.html`, `proposals/index.json`,
+  `proposals/gaps.json`, a narrative beat, hand-off items.
+- **Review gate:** brand, lanes, collect first, real UI, facts, words (`value-audit`), exactly one
+  recommended option, the machine run, containment of the prospect's name, canvas self-check clean.
+- **References:** Reference: proposal (`reference/proposal.md`), Workflow: narrative, machine, loops,
+  value-audit, report.
+
 ## Runbook: operating the machine
 
 - **First run:** `setup` -> `explore` -> `position` (owner reviews) -> `machine` + `loops` ->
@@ -716,6 +765,9 @@ handoff "articles" {
   fix with history kept, then `report`.
 - **Every owner message that changes the product:** `narrative` first (capture, beat, route), then
   the owning workflow, then `report`. A product built before this workflow: `narrative backfill` once.
+- **Every new prospect (assisted lane):** `narrative` -> `proposal <slug>` -> owner rounds on the same
+  canvas -> on validation, hand-offs (pilot behind a switch, generic pieces back to the base product)
+  -> the gaps register feeds `explore` and the proposals loop -> `report`.
 
 ## Global review gate
 
@@ -727,4 +779,5 @@ handoff "articles" {
 - [ ] Value elements named and shown (2-4, >= 1 from level 3/4).
 - [ ] System spec in HCL is current, spec-only (no providers/resources/modules, no `${}`), references resolve.
 - [ ] Every owner message behind this run is in the brief verbatim; every changed file names its beat.
+- [ ] Every prospect's name, brand and examples stay in `proposals/<slug>/`; examples labelled "not confirmed".
 - [ ] Report regenerated, self-contained, self-check clean.

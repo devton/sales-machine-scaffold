@@ -11,6 +11,9 @@
   fix with history kept, then `report`.
 - **Every owner message that changes the product:** `narrative` first (capture, beat, route), then
   the owning workflow, then `report`. A product built before this workflow: `narrative backfill` once.
+- **Every new prospect (assisted lane):** `narrative` -> `proposal <slug>` -> owner rounds on the same
+  canvas -> on validation, hand-offs (pilot behind a switch, generic pieces back to the base product)
+  -> the gaps register feeds `explore` and the proposals loop -> `report`.
 
 ## Global review gate
 
@@ -21,6 +24,7 @@
 - [ ] Value elements named and shown (2-4, >= 1 from level 3/4).
 - [ ] System spec in HCL is current, spec-only (no providers/resources/modules, no `${}`), references resolve.
 - [ ] Every owner message behind this run is in the brief verbatim; every changed file names its beat.
+- [ ] Every prospect's name, brand and examples stay in `proposals/<slug>/`; examples labelled "not confirmed".
 - [ ] Report regenerated, self-contained, self-check clean.
 
 Parent: [sales-machine-scaffold](../SKILL.md)

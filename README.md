@@ -82,6 +82,7 @@ Everything lands in a `sales-machine/` folder in your project. The main files:
 | **Team manual** (`manual/`) | A brand and sales manual and a training ebook outline, with no technical jargon. |
 | **Copy check** (`audit/findings.json`) | Problems found in existing text (yours or the skill's), each quoted with the fix. |
 | **The story** (`narrative/`) | Every message you sent that changed the product, word for word, the changes each one caused, and the product told in order as chapters. |
+| **Proposals** (`proposals/`) | For each prospect you name: your product applied to their business under their brand, the screens their customers and their team would use, what is missing, three options with one recommended, and the questions only they can answer. Run `/sales-machine-scaffold proposal <prospect>` when you sell with the team. |
 | **The machine for an agent** (`system/`) | A file that describes the finished machine so an AI agent can run it day to day: what to do, when, and where to stop for a human review. |
 
 ## How to use the output

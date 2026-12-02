@@ -1,2 +1,5 @@
 # Build material: previous versions kept by the skill, never committed or shared
 **/sales-machine/history/
+# Prospect material names a real business: never committed to this scaffold
+**/sales-machine/proposals/
+**/sources/prospects/

@@ -173,3 +173,65 @@ handoff "lead" {
   artifact = "lead note"
   when     = "after gate.lead passes"
 }
+
+# Assisted lane that sells with proposals (optional: only when the machine uses `proposal`).
+
+event "prospect_named" {
+  captures = ["owner message verbatim", "prospect slug", "local snapshot of its pages"]
+}
+
+workflow "prospect_proposal" {
+  inputs = [source.product, "sources/prospects/<slug>/", "proposals/index.json", "proposals/gaps.json"]
+
+  step "read_prospect" {
+    does = "Prospect ledger from its own pages only; brand from its own files"
+  }
+
+  step "frame_and_plan" {
+    does = "Who pays whom, for what, how often; offer formats; screens per lane (landing, buyer, operator, today)"
+  }
+
+  step "gaps_and_options" {
+    does = "Gaps with a source each, added to the register; options A/B/C with one recommended"
+    uses = [rule.never_say]
+  }
+
+  step "machine_and_pitch" {
+    does = "The machine run on the prospect, pitch ending in the primary CTA, open questions"
+    uses = [rule.cta]
+  }
+
+  outputs     = ["proposals/<slug>/proposal.md", "proposals/<slug>/canvas.html", "proposals/gaps.json"]
+  review_gate = gate.proposal
+}
+
+routine "on_prospect" {
+  on          = event.prospect_named
+  agent       = agent.operator
+  runs        = workflow.prospect_proposal
+  delivers_to = handoff.proposal
+}
+
+gate "proposal" {
+  checks  = ["brand from the prospect's files", "four lanes", "collect first", "no gap shown as working", "examples labelled", "one recommended option", "prospect name only in proposals/<slug>/"]
+  on_fail = "fix, or record FAIL and hand off"
+}
+
+handoff "proposal" {
+  from     = agent.operator
+  to       = role.sales
+  artifact = "proposals/<slug>/canvas.html"
+  when     = "after gate.proposal passes; nothing is built before the owner picks an option"
+}
+
+loop "proposals" {
+  steps  = ["each proposal lists its gaps", "the register counts prospects per gap", "product builds the most needed as a generic piece", "the next proposal shows it as already existing"]
+  owner  = role.product
+  metric = metric.proposal_to_pilot
+  feeds  = workflow.prospect_proposal
+}
+
+metric "proposal_to_pilot" {
+  formula = "validated options / proposals delivered"
+  per     = "proposals delivered in the quarter"
+}

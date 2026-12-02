@@ -22,9 +22,14 @@ description: "turn the funnel into compounding loops, where the output of one co
      queue -> activate and get their own invites.
   3. **Content loop:** real uses (anonymized) -> templates and articles -> new access requests -> new
      accounts create new uses.
-  4. **Metric:** new access requests per monthly activated cohort, per loop. List the instrumentation
+  4. **Proposals loop** (when the assisted lane sells with proposals): each proposal lists its gaps ->
+     the gaps register counts how many prospects need each -> Product builds the most needed as a
+     generic piece -> the next proposal shows it as "already exists" and option A gets smaller, so
+     more prospects say yes. Metric: share of `already exists` screens per proposal, and proposals to
+     validated options. The register is internal.
+  5. **Metric:** new access requests per monthly activated cohort, per loop. List the instrumentation
      each loop needs (referrer stored, providers asked, invite source recorded) and what is missing.
-  5. **Rule for all content:** every piece gives the reader a reason to feed a loop (name a provider,
+  6. **Rule for all content:** every piece gives the reader a reason to feed a loop (name a provider,
      invite someone, start from a template), not only to sign up.
 - **Outputs:** `loops.md` (the report draws the three loops as inline SVG).
 - **Review gate:** each loop closes; metric defined; instrumentation gaps listed with owner role.

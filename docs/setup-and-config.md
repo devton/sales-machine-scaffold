@@ -35,6 +35,7 @@ See [`config.example.json`](../config.example.json) for the full shape.
 | `regulatedTopics` | sensitive topics and the only true statement allowed about each |
 | `batch` | how many articles per run, and how many from the sales lane |
 | `narrative` | the owner's name and time zone, the brief file, and where owner messages arrive (used by `narrative`) |
+| `proposals` | the local file that lists what the product does today (by area, with switches), the folder with snapshots of prospects' pages, and the offer formats proposals may use (used by `proposal`) |
 
 ## Workspace it creates
 
@@ -44,6 +45,7 @@ sales-machine/
   product-map.md   positioning.md   machine.md   loops.md
   articles/        landing/         manual/      audit/
   system/          report/          history/      narrative/
+  proposals/
 ```
 
 `history/` holds the previous version of every overwritten file. It is build material: it stays on

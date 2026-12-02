@@ -14,7 +14,8 @@ description: "pass/fail check of a piece of copy against the rules and the Eleme
 - **Invariants:** quote the exact text behind each finding; never "fix" by adding unproven claims.
 - **Procedure:**
   1. Facts: every product claim maps to a ledger fact; mark unmatched ones.
-  2. Rules: `neverSay`, `forbiddenCtas`, `internalOnly`, regulated wording, customer names, rolling-out shown as live.
+  2. Rules: `neverSay`, `forbiddenCtas`, `internalOnly`, regulated wording, customer names, rolling-out shown as live,
+     a prospect's name or brand outside `proposals/<slug>/`.
   3. Value: list elements actually shown (with the sentence); check 2-4 and >= 1 from level 3/4; flag
      Acceptable price or Regulatory compliance used as selling points.
   4. Core value and wording (`reference/core-value.md`): the headline or opening line leads with the
