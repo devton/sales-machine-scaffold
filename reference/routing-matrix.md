@@ -15,3 +15,5 @@ Invoke as `/sales-machine-scaffold <cmd>`. If commands are not parsed, read `<cm
 | `value-audit` | check copy, an article or a page against the Elements of Value and the rules | [workflows/value-audit/SKILL.md](../workflows/value-audit/SKILL.md) |
 | `system-spec` | write the HCL spec of the finished machine as an agent-operated system | [workflows/system-spec/SKILL.md](../workflows/system-spec/SKILL.md) |
 | `report` | build the final self-contained HTML audit report | [workflows/report/SKILL.md](../workflows/report/SKILL.md) |
+| `narrative` | turn an owner message into a verbatim, versioned entry; tell the product's story; `narrative backfill` for an existing workspace | [workflows/narrative/SKILL.md](../workflows/narrative/SKILL.md) |
+| `proposal` | apply the product to one prospect's business under its brand: canvas with screens, gaps, options A/B/C, the machine run on the prospect and its open questions | [workflows/proposal/SKILL.md](../workflows/proposal/SKILL.md) |

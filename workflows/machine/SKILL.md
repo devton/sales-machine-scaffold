@@ -23,7 +23,9 @@ description: "a 6-stage sales machine where the product carries people to value 
   4. **04 Qualify:** one guided checklist per lane up to the first real value, ending in the lane's
      buying signal (`config.lanes[].buyingSignal`). Regulated steps appear only in the lane that needs them.
   5. **05 Convert:** the signal turns the account into a lead with goal, path and providers; the team
-     talks to someone already using it; customer = first real purchase.
+     talks to someone already using it; customer = first real purchase. In the assisted lane the
+     team's artifact is a `proposal`: the prospect's own business working under its brand, options
+     A/B/C, then a pilot; measure prospect -> proposal -> validated option -> pilot -> first real charge.
   6. **06 Feed back:** growth loops (run `loops`).
   7. **Engine (spec only):** a periodic check per account that records each milestone with its real
      time, sends the right message per stage, and measures conversion and time between stages.

@@ -37,7 +37,8 @@ description: "describe the finished sales machine as an intelligent system that 
      and what fires when it is met.
   6. `loop` blocks (integrations, invites, content) with `steps`, `owner`, `metric`, `feeds`.
   7. `workflow` blocks for every recurring job of the running machine (article batch, release
-     sweep, lead hand-off, coverage review, rule-change sweep, report refresh), each with `inputs`,
+     sweep, lead hand-off, coverage review, rule-change sweep, report refresh, and a prospect
+     proposal with its gaps sweep when the assisted lane uses proposals), each with `inputs`,
      ordered `step` blocks (`does`, `uses`), `outputs`, `review_gate`.
   8. `routine` blocks: when each workflow runs (`schedule` as text such as `"daily 19:00 <tz>"`,
      `"weekly mon 09:00 <tz>"` or `on = event.<name>`), `agent`, `runs`, `delivers_to`.
